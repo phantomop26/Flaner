@@ -1,4 +1,6 @@
 import { galleries, galleryNeighborhoods, gallerySpecialties } from './data';
+import { fetchGalleriesFromOSM } from './osm';
+import { webScrapedGalleries } from './scraper';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(request: NextRequest) {
@@ -9,8 +11,18 @@ export async function GET(request: NextRequest) {
   const search = searchParams.get('search')?.toLowerCase();
   const limit = parseInt(searchParams.get('limit') || '50');
   const offset = parseInt(searchParams.get('offset') || '0');
+  const source = searchParams.get('source') || 'all'; // 'all', 'manual', 'osm', 'web'
 
-  let results = galleries;
+  let results = [...galleries];
+
+  // Add scraped galleries
+  if (source === 'all' || source === 'web') {
+    results = [...results, ...webScrapedGalleries];
+  }
+
+  // Note: OSM fetching is async and would need to be refactored for production
+  // For now, we include web scraped galleries
+  // In production, you'd want to cache OSM data or use a background job
 
   // Filter by neighborhood
   if (neighborhood && neighborhood !== 'all') {
@@ -34,6 +46,14 @@ export async function GET(request: NextRequest) {
   // Sort by rating
   results = results.sort((a, b) => b.rating - a.rating);
 
+  // Remove duplicates by name
+  const seen = new Set();
+  results = results.filter(g => {
+    if (seen.has(g.name.toLowerCase())) return false;
+    seen.add(g.name.toLowerCase());
+    return true;
+  });
+
   // Pagination
   const total = results.length;
   const paginatedResults = results.slice(offset, offset + limit);
@@ -51,5 +71,10 @@ export async function GET(request: NextRequest) {
       neighborhoods: galleryNeighborhoods,
       specialties: gallerySpecialties,
     },
+    meta: {
+      sources: ['manual', 'artnet', 'saatchi', 'web'],
+      totalGalleries: total,
+    },
   });
 }
+
