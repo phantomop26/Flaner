@@ -11,37 +11,31 @@ export default function Home() {
       icon: '🎨',
       title: 'Gallery Discovery',
       description: 'Find galleries by location, style, and specialty. Connect with featured artists and explore curated collections.',
-      gradient: 'from-indigo-600 to-purple-600',
     },
     {
       icon: '🗺️',
       title: 'Interactive Map',
       description: 'Explore NYC galleries on a visual map. Find exhibitions and events near you in real-time.',
-      gradient: 'from-purple-600 to-pink-600',
     },
     {
       icon: '💡',
       title: 'Smart Recommendations',
       description: 'Get personalized gallery suggestions based on your preferences and browsing history.',
-      gradient: 'from-pink-600 to-red-600',
     },
     {
       icon: '📊',
       title: 'Investment Insights',
       description: 'Track art market trends and discover investment opportunities with detailed analytics.',
-      gradient: 'from-emerald-600 to-teal-600',
     },
     {
       icon: '👥',
       title: 'Artist Network',
       description: 'Connect with emerging artists and collectors. Build your professional art network.',
-      gradient: 'from-cyan-600 to-blue-600',
     },
     {
       icon: '📱',
       title: 'Save & Share',
       description: 'Bookmark your favorites and share discoveries with friends seamlessly.',
-      gradient: 'from-blue-600 to-indigo-600',
     },
   ];
 
@@ -53,13 +47,13 @@ export default function Home() {
       <Hero />
 
       {/* Features Section */}
-      <section className="bg-white py-20 sm:py-32">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-white py-20 sm:py-32 border-b border-neutral-200">
+        <div className="max-w-7xl mx-auto px-6">
           <div className="text-center space-y-6 mb-16">
-            <h2 className="text-4xl sm:text-5xl font-bold text-gray-900">
-              Powerful Features for <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Art Lovers</span>
+            <h2 className="text-32 font-medium text-neutral-900">
+              Powerful features for art lovers
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-16 text-neutral-600 max-w-2xl mx-auto">
               Everything you need to discover, explore, and invest in the NYC art scene.
             </p>
           </div>
@@ -73,38 +67,32 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="relative overflow-hidden py-20 sm:py-32">
-        {/* Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600">
-          <div className="absolute inset-0 opacity-20">
-            <div className="absolute top-0 left-1/4 w-96 h-96 bg-white rounded-full blur-3xl" />
-            <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-white rounded-full blur-3xl" />
-          </div>
-        </div>
-
-        {/* Content */}
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
-          <h2 className="text-4xl sm:text-5xl font-bold text-white">
-            Ready to Explore NYC's Art Scene?
+      <section className="bg-white py-20 sm:py-32 border-b border-neutral-200">
+        <div className="max-w-4xl mx-auto px-6 text-center space-y-8">
+          <h2 className="text-32 font-medium text-neutral-900">
+            Ready to explore NYC's art scene?
           </h2>
-          <p className="text-xl text-indigo-100 max-w-2xl mx-auto">
+          <p className="text-16 text-neutral-600 max-w-2xl mx-auto">
             Join thousands of collectors, investors, and art enthusiasts discovering the city's finest galleries.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
             <a
               href="/auth/signup"
-              className="inline-flex items-center justify-center gap-2 bg-white text-indigo-600 px-8 py-4 rounded-xl font-semibold hover:shadow-lg transition-all hover:scale-105 group"
+              className="inline-flex items-center justify-center gap-2 bg-neutral-900 text-white px-8 py-3 hover:bg-neutral-800 transition-colors font-medium text-16"
             >
               Create Your Account
-              <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
               </svg>
             </a>
             <a
               href="/galleries"
-              className="inline-flex items-center justify-center gap-2 bg-white/20 text-white border-2 border-white px-8 py-4 rounded-xl font-semibold hover:bg-white/30 transition-all"
+              className="inline-flex items-center justify-center gap-2 border border-neutral-900 text-neutral-900 px-8 py-3 hover:bg-neutral-50 transition-colors font-medium text-16"
             >
               Browse Galleries
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
             </a>
           </div>
         </div>
