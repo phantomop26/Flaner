@@ -45,6 +45,8 @@ export default function GalleriesPage() {
   const [loading, setLoading] = useState(true);
   const [totalGalleries, setTotalGalleries] = useState(0);
   const [filters, setFilters] = useState<any>({});
+  const [includeOSM, setIncludeOSM] = useState(true);
+  const [osmLoading, setOsmLoading] = useState(false);
 
   // Fetch galleries from API
   useEffect(() => {
@@ -56,6 +58,7 @@ export default function GalleriesPage() {
           specialty: selectedSpecialty || undefined,
           search: searchQuery || undefined,
           limit: 50,
+          includeOSM,
         });
         
         setGalleries(response.data);
@@ -68,7 +71,7 @@ export default function GalleriesPage() {
     };
 
     loadGalleries();
-  }, [searchQuery, selectedNeighborhood, selectedSpecialty]);
+  }, [searchQuery, selectedNeighborhood, selectedSpecialty, includeOSM]);
 
   // Filter locally for tag-based filters (if needed)
   const filteredGalleries = galleries.filter((gallery) => {
@@ -97,11 +100,31 @@ export default function GalleriesPage() {
             </div>
 
             {/* Search */}
-            <div className="max-w-2xl">
+            <div className="max-w-2xl flex flex-col gap-4">
               <SearchBar 
                 onSearch={setSearchQuery} 
                 placeholder="Search galleries, artists, neighborhoods..." 
               />
+              
+              {/* OSM Toggle */}
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => setIncludeOSM(!includeOSM)}
+                  className={`flex items-center gap-2 px-3 py-2 rounded border transition-all ${
+                    includeOSM
+                      ? 'border-neutral-900 bg-neutral-900 text-white'
+                      : 'border-neutral-200 text-neutral-600 hover:border-neutral-900'
+                  }`}
+                >
+                  <span className="text-14">📍</span>
+                  <span className="text-12 font-medium">
+                    {includeOSM ? 'OSM Galleries On' : 'OSM Galleries Off'}
+                  </span>
+                </button>
+                <span className="text-12 text-neutral-500">
+                  {osmLoading ? 'Loading OSM data...' : 'Real-time OpenStreetMap data'}
+                </span>
+              </div>
             </div>
           </div>
         </section>

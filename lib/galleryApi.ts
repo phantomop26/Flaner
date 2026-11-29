@@ -5,6 +5,7 @@ interface GalleryFilter {
   search?: string;
   limit?: number;
   offset?: number;
+  includeOSM?: boolean;
 }
 
 export async function fetchGalleries(filters: GalleryFilter = {}) {
@@ -15,6 +16,7 @@ export async function fetchGalleries(filters: GalleryFilter = {}) {
   if (filters.search) params.append('search', filters.search);
   if (filters.limit) params.append('limit', filters.limit.toString());
   if (filters.offset) params.append('offset', filters.offset.toString());
+  if (filters.includeOSM !== undefined) params.append('includeOSM', filters.includeOSM.toString());
 
   const response = await fetch(`/api/galleries?${params.toString()}`);
   
@@ -30,3 +32,4 @@ export async function fetchGalleryById(id: number) {
   const data = await response.json();
   return data.data.find((g: any) => g.id === id);
 }
+

@@ -1,5 +1,5 @@
 import { galleries, galleryNeighborhoods, gallerySpecialties } from './data';
-import { fetchGalleriesFromOSM } from './osm';
+import { fetchGalleriesFromOSM, getCachedOSMGalleries } from './osm';
 import { webScrapedGalleries } from './scraper';
 import { NextRequest, NextResponse } from 'next/server';
 
@@ -12,17 +12,30 @@ export async function GET(request: NextRequest) {
   const limit = parseInt(searchParams.get('limit') || '50');
   const offset = parseInt(searchParams.get('offset') || '0');
   const source = searchParams.get('source') || 'all'; // 'all', 'manual', 'osm', 'web'
+  const includeOSM = searchParams.get('includeOSM') !== 'false';
 
-  let results = [...galleries];
+  let results: any[] = [...galleries];
 
   // Add scraped galleries
   if (source === 'all' || source === 'web') {
     results = [...results, ...webScrapedGalleries];
   }
 
-  // Note: OSM fetching is async and would need to be refactored for production
-  // For now, we include web scraped galleries
-  // In production, you'd want to cache OSM data or use a background job
+  // Add OSM galleries (async - try to fetch, fallback to cache)
+  if ((source === 'all' || source === 'osm') && includeOSM) {
+    try {
+      const osmGalleries = await fetchGalleriesFromOSM();
+      if (osmGalleries.length > 0) {
+        results = [...results, ...osmGalleries];
+      }
+    } catch (error) {
+      console.error('OSM fetch failed, trying cache:', error);
+      const cachedOSM = getCachedOSMGalleries();
+      if (cachedOSM.length > 0) {
+        results = [...results, ...cachedOSM];
+      }
+    }
+  }
 
   // Filter by neighborhood
   if (neighborhood && neighborhood !== 'all') {
@@ -46,11 +59,12 @@ export async function GET(request: NextRequest) {
   // Sort by rating
   results = results.sort((a, b) => b.rating - a.rating);
 
-  // Remove duplicates by name
+  // Remove duplicates by name (case-insensitive)
   const seen = new Set();
   results = results.filter(g => {
-    if (seen.has(g.name.toLowerCase())) return false;
-    seen.add(g.name.toLowerCase());
+    const key = g.name.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
     return true;
   });
 
@@ -72,9 +86,11 @@ export async function GET(request: NextRequest) {
       specialties: gallerySpecialties,
     },
     meta: {
-      sources: ['manual', 'artnet', 'saatchi', 'web'],
+      sources: includeOSM ? ['manual', 'web', 'osm'] : ['manual', 'web'],
       totalGalleries: total,
+      timestamp: new Date().toISOString(),
     },
   });
 }
+
 
