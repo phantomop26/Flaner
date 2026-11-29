@@ -48,9 +48,9 @@ export default function Footer() {
         </div>
 
         {/* Divider */}
-        <div className="border-t border-neutral-200 py-8 space-y-4">
+        <div className="border-t border-neutral-200 py-8 space-y-6">
           {/* Social Links */}
-          <div className="flex gap-3 mb-4">
+          <div className="flex gap-3 mb-4 justify-center">
             {[
               { name: 'Twitter', icon: 'twitter' },
               { name: 'Instagram', icon: 'instagram' },
