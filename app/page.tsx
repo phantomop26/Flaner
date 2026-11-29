@@ -1,101 +1,116 @@
 'use client';
 
-import Link from 'next/link';
+import Navbar from '@/components/Navbar';
+import Hero from '@/components/Hero';
+import FeatureCard from '@/components/FeatureCard';
+import Footer from '@/components/Footer';
 
 export default function Home() {
+  const features = [
+    {
+      icon: '🎨',
+      title: 'Gallery Discovery',
+      description: 'Find galleries by location, style, and specialty. Connect with featured artists and explore curated collections.',
+      gradient: 'from-indigo-600 to-purple-600',
+    },
+    {
+      icon: '🗺️',
+      title: 'Interactive Map',
+      description: 'Explore NYC galleries on a visual map. Find exhibitions and events near you in real-time.',
+      gradient: 'from-purple-600 to-pink-600',
+    },
+    {
+      icon: '💡',
+      title: 'Smart Recommendations',
+      description: 'Get personalized gallery suggestions based on your preferences and browsing history.',
+      gradient: 'from-pink-600 to-red-600',
+    },
+    {
+      icon: '📊',
+      title: 'Investment Insights',
+      description: 'Track art market trends and discover investment opportunities with detailed analytics.',
+      gradient: 'from-emerald-600 to-teal-600',
+    },
+    {
+      icon: '👥',
+      title: 'Artist Network',
+      description: 'Connect with emerging artists and collectors. Build your professional art network.',
+      gradient: 'from-cyan-600 to-blue-600',
+    },
+    {
+      icon: '📱',
+      title: 'Save & Share',
+      description: 'Bookmark your favorites and share discoveries with friends seamlessly.',
+      gradient: 'from-blue-600 to-indigo-600',
+    },
+  ];
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
-      {/* Navigation */}
-      <nav className="bg-white shadow-sm sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="text-2xl font-bold text-indigo-600">Flaner</div>
-            <div className="flex gap-4">
-              <Link
-                href="/galleries"
-                className="text-gray-600 hover:text-gray-900 font-medium"
-              >
-                Galleries
-              </Link>
-              <Link
-                href="/map"
-                className="text-gray-600 hover:text-gray-900 font-medium"
-              >
-                Map
-              </Link>
-              <Link
-                href="/auth/login"
-                className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 font-medium"
-              >
-                Sign In
-              </Link>
-            </div>
-          </div>
-        </div>
-      </nav>
-
+    <>
+      <Navbar />
+      
       {/* Hero Section */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="text-center mb-12">
-          <h1 className="text-5xl font-bold text-gray-900 mb-6">
-            Discover NYC's Art Scene
-          </h1>
-          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-            Explore galleries, discover artists, and unlock investment opportunities in one centralized platform
+      <Hero />
+
+      {/* Features Section */}
+      <section className="bg-white py-20 sm:py-32">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center space-y-6 mb-16">
+            <h2 className="text-4xl sm:text-5xl font-bold text-gray-900">
+              Powerful Features for <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Art Lovers</span>
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Everything you need to discover, explore, and invest in the NYC art scene.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {features.map((feature, i) => (
+              <FeatureCard key={i} {...feature} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="relative overflow-hidden py-20 sm:py-32">
+        {/* Background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600">
+          <div className="absolute inset-0 opacity-20">
+            <div className="absolute top-0 left-1/4 w-96 h-96 bg-white rounded-full blur-3xl" />
+            <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-white rounded-full blur-3xl" />
+          </div>
+        </div>
+
+        {/* Content */}
+        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
+          <h2 className="text-4xl sm:text-5xl font-bold text-white">
+            Ready to Explore NYC's Art Scene?
+          </h2>
+          <p className="text-xl text-indigo-100 max-w-2xl mx-auto">
+            Join thousands of collectors, investors, and art enthusiasts discovering the city's finest galleries.
           </p>
-          <div className="flex gap-4 justify-center">
-            <Link
+          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+            <a
+              href="/auth/signup"
+              className="inline-flex items-center justify-center gap-2 bg-white text-indigo-600 px-8 py-4 rounded-xl font-semibold hover:shadow-lg transition-all hover:scale-105 group"
+            >
+              Create Your Account
+              <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a
               href="/galleries"
-              className="bg-indigo-600 text-white px-8 py-3 rounded-lg hover:bg-indigo-700 font-semibold text-lg"
+              className="inline-flex items-center justify-center gap-2 bg-white/20 text-white border-2 border-white px-8 py-4 rounded-xl font-semibold hover:bg-white/30 transition-all"
             >
-              Explore Galleries
-            </Link>
-            <Link
-              href="/map"
-              className="bg-white border-2 border-indigo-600 text-indigo-600 px-8 py-3 rounded-lg hover:bg-indigo-50 font-semibold text-lg"
-            >
-              View Map
-            </Link>
+              Browse Galleries
+            </a>
           </div>
         </div>
+      </section>
 
-        {/* Features Grid */}
-        <div className="grid md:grid-cols-3 gap-8 mt-16">
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <div className="text-3xl mb-4">🎨</div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Gallery Discovery</h3>
-            <p className="text-gray-600">
-              Find galleries by location, style, and specialty. Connect with featured artists.
-            </p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <div className="text-3xl mb-4">🗺️</div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Interactive Map</h3>
-            <p className="text-gray-600">
-              Explore NYC galleries on a visual map. Find exhibitions and events near you.
-            </p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <div className="text-3xl mb-4">💡</div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Smart Recommendations</h3>
-            <p className="text-gray-600">
-              Get personalized gallery suggestions based on your preferences.
-            </p>
-          </div>
-        </div>
-
-        {/* CTA Section */}
-        <div className="bg-indigo-600 text-white rounded-lg p-12 mt-16 text-center">
-          <h2 className="text-3xl font-bold mb-4">Ready to Explore?</h2>
-          <p className="mb-6 text-lg">Sign up to get personalized recommendations and track your favorite galleries.</p>
-          <Link
-            href="/auth/signup"
-            className="bg-white text-indigo-600 px-8 py-3 rounded-lg hover:bg-gray-100 font-semibold inline-block"
-          >
-            Create Your Account
-          </Link>
-        </div>
-      </main>
-    </div>
+      <Footer />
+    </>
   );
 }
