@@ -71,7 +71,7 @@ export default function Footer() {
           </div>
 
           {/* Copyright */}
-          <div className="text-14 text-neutral-600 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="text-14 text-neutral-600 flex flex-col items-center justify-center gap-2">
             <p>&copy; 2026 Flaner. All rights reserved.</p>
             <p>Made in New York</p>
           </div>
