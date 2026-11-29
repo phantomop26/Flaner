@@ -47,20 +47,18 @@ export default function ExplorePage() {
     <>
       <Navbar />
 
-      <main className="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen">
-        <section className="bg-white border-b border-gray-200/50 py-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            <h1 className="text-4xl sm:text-5xl font-bold text-gray-900">
-              Advanced <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Explorer</span>
-            </h1>
+      <main className="bg-white min-h-screen">
+        <section className="border-b border-neutral-200 py-12 px-6">
+          <div className="max-w-7xl mx-auto space-y-6">
+            <h1 className="text-32 font-medium text-neutral-900">Explore galleries</h1>
             <div className="max-w-2xl">
               <SearchBar onSearch={setSearchQuery} />
             </div>
           </div>
         </section>
 
-        <section className="py-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="py-12 px-6">
+          <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
               <div className="lg:col-span-1">
                 <FilterPanel onFilterChange={setFilters} />
