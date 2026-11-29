@@ -3,7 +3,6 @@
 import Navbar from '@/components/Navbar';
 import SearchBar from '@/components/SearchBar';
 import GalleryGrid from '@/components/GalleryGrid';
-import FilterPanel from '@/components/FilterPanel';
 import Footer from '@/components/Footer';
 import { useState, useEffect } from 'react';
 import { fetchGalleries } from '@/lib/galleryApi';
@@ -25,7 +24,7 @@ interface Gallery {
 
 export default function GalleriesPage() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedNeighborhood, setSelectedNeighborhood] = useState('');
+  const [selectedBorough, setSelectedBorough] = useState('');
   const [selectedSpecialty, setSelectedSpecialty] = useState('');
   const [galleries, setGalleries] = useState<Gallery[]>([]);
   const [loading, setLoading] = useState(true);
@@ -39,7 +38,7 @@ export default function GalleriesPage() {
       setLoading(true);
       try {
         const response = await fetchGalleries({
-          neighborhood: selectedNeighborhood || undefined,
+          neighborhood: selectedBorough || undefined,
           specialty: selectedSpecialty || undefined,
           search: searchQuery || undefined,
           limit: 100,
@@ -56,7 +55,7 @@ export default function GalleriesPage() {
     };
 
     loadGalleries();
-  }, [searchQuery, selectedNeighborhood, selectedSpecialty, includeOSM]);
+  }, [searchQuery, selectedBorough, selectedSpecialty, includeOSM]);
 
   // Filter locally for tag-based filters
   const filteredGalleries = galleries
@@ -67,7 +66,7 @@ export default function GalleriesPage() {
       }
       if (filters.location?.length) {
         const hasLocation = filters.location.some(loc => 
-          gallery.neighborhood.includes(loc) || gallery.location.includes(loc)
+          gallery.location.includes(loc) || gallery.neighborhood.includes(loc)
         );
         if (!hasLocation) return false;
       }
@@ -141,7 +140,67 @@ export default function GalleriesPage() {
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
               {/* Sidebar Filters */}
               <div className="lg:col-span-1">
-                <FilterPanel onFilterChange={setFilters} />
+                <div className="space-y-6 sticky top-20">
+                  {/* Borough Filter */}
+                  <div>
+                    <h3 className="text-16 font-medium text-neutral-900 mb-4">Borough</h3>
+                    <div className="space-y-2">
+                      <button
+                        onClick={() => setSelectedBorough('')}
+                        className={`block text-14 transition-colors ${
+                          selectedBorough === '' 
+                            ? 'text-neutral-900 font-medium' 
+                            : 'text-neutral-600 hover:text-neutral-900'
+                        }`}
+                      >
+                        All Boroughs
+                      </button>
+                      {['Manhattan', 'Brooklyn', 'Queens', 'Bronx', 'Staten Island'].map((borough) => (
+                        <button
+                          key={borough}
+                          onClick={() => setSelectedBorough(borough)}
+                          className={`block text-14 transition-colors ${
+                            selectedBorough === borough 
+                              ? 'text-neutral-900 font-medium' 
+                              : 'text-neutral-600 hover:text-neutral-900'
+                          }`}
+                        >
+                          {borough}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Specialty Filter */}
+                  <div>
+                    <h3 className="text-16 font-medium text-neutral-900 mb-4">Specialty</h3>
+                    <div className="space-y-2">
+                      <button
+                        onClick={() => setSelectedSpecialty('')}
+                        className={`block text-14 transition-colors ${
+                          selectedSpecialty === '' 
+                            ? 'text-neutral-900 font-medium' 
+                            : 'text-neutral-600 hover:text-neutral-900'
+                        }`}
+                      >
+                        All Specialties
+                      </button>
+                      {['Contemporary', 'Modern', 'Photography', 'Sculpture', 'Digital Art'].map((spec) => (
+                        <button
+                          key={spec}
+                          onClick={() => setSelectedSpecialty(spec)}
+                          className={`block text-14 transition-colors ${
+                            selectedSpecialty === spec 
+                              ? 'text-neutral-900 font-medium' 
+                              : 'text-neutral-600 hover:text-neutral-900'
+                          }`}
+                        >
+                          {spec}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </div>
 
               {/* Gallery Grid */}
