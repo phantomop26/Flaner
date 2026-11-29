@@ -18,7 +18,7 @@ export default function CTASection() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
           <a
             href="/auth/signup"
-            className="inline-flex items-center justify-center gap-2 px-8 py-3 bg-white text-neutral-900 hover:bg-neutral-100 font-medium text-16 transition-colors duration-300"
+            className="inline-flex items-center justify-center gap-2 px-8 py-3 bg-white text-black hover:bg-neutral-100 font-medium text-16 transition-colors duration-300"
           >
             Create free account
             <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
@@ -27,7 +27,7 @@ export default function CTASection() {
           </a>
           <a
             href="/galleries"
-            className="inline-flex items-center justify-center gap-2 px-8 py-3 border border-white text-white hover:bg-white/10 font-medium text-16 transition-colors duration-300"
+            className="inline-flex items-center justify-center gap-2 px-8 py-3 border border-white text-black bg-white hover:bg-neutral-100 font-medium text-16 transition-colors duration-300"
           >
             Browse galleries
             <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
