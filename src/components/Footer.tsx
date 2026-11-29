@@ -72,7 +72,7 @@ export default function Footer() {
 
           {/* Copyright */}
           <div className="text-14 text-neutral-600 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p>&copy; 2024-2026 Flaner. All rights reserved.</p>
+            <p>&copy; 2026 Flaner. All rights reserved.</p>
             <p>Made in New York</p>
           </div>
         </div>
