@@ -1,169 +1,244 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-white: #FFFFFF;
+  --color-neutral-50: #FAFAFA;
+  --color-neutral-100: #F3F3F3;
+  --color-neutral-200: #E8E8E8;
+  --color-neutral-400: #9CA3AF;
+  --color-neutral-600: #4B5563;
+  --color-neutral-900: #0F0F0F;
+  
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  
+  --text-h1: 32px;
+  --text-h2: 24px;
+  --text-h3: 20px;
+  --text-body-large: 18px;
+  --text-body: 16px;
+  --text-body-small: 14px;
+  --text-label: 12px;
+  
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-white: var(--color-white);
+  --color-neutral-50: var(--color-neutral-50);
+  --color-neutral-100: var(--color-neutral-100);
+  --color-neutral-200: var(--color-neutral-200);
+  --color-neutral-400: var(--color-neutral-400);
+  --color-neutral-600: var(--color-neutral-600);
+  --color-neutral-900: var(--color-neutral-900);
+  --font-sans: var(--font-family);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-/* Smooth animations */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes slideInFromTop {
-  from {
-    transform: translateY(-10px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@keyframes slideInFromBottom {
-  from {
-    transform: translateY(10px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@keyframes slideInFromLeft {
-  from {
-    transform: translateX(-10px);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-/* Utility classes */
-.animate-in {
-  animation: fadeIn 0.3s ease-out;
-}
-
-.fade-in {
-  animation: fadeIn 0.3s ease-out;
-}
-
-.slide-in-from-top-2 {
-  animation: slideInFromTop 0.3s ease-out;
-}
-
-.slide-in-from-bottom-4 {
-  animation: slideInFromBottom 0.4s ease-out;
-}
-
-.slide-in-from-left {
-  animation: slideInFromLeft 0.3s ease-out;
-}
-
-/* Glass morphism */
-.glass {
-  @apply backdrop-blur-xl bg-white/50 border border-white/20;
-}
-
-/* Gradient text */
-.gradient-text {
-  @apply bg-gradient-to-r bg-clip-text text-transparent;
-}
-
-/* Smooth scrolling */
 html {
   scroll-behavior: smooth;
 }
 
-/* Selection color */
-::selection {
-  @apply bg-indigo-600 text-white;
+body {
+  background: var(--color-white);
+  color: var(--color-neutral-900);
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: 1.6;
 }
 
-/* Input focus styles */
+/* Typography */
+h1 {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-neutral-900);
+}
+
+h2 {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-neutral-900);
+}
+
+h3 {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-neutral-900);
+}
+
+p {
+  color: var(--color-neutral-600);
+  line-height: 1.6;
+}
+
+/* Utility text sizes */
+.text-32 { font-size: 32px; line-height: 1.2; }
+.text-24 { font-size: 24px; line-height: 1.3; }
+.text-20 { font-size: 20px; line-height: 1.4; }
+.text-18 { font-size: 18px; line-height: 1.6; }
+.text-16 { font-size: 16px; line-height: 1.6; }
+.text-14 { font-size: 14px; line-height: 1.6; }
+.text-12 { font-size: 12px; line-height: 1.5; }
+
+/* Links */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 200ms ease-out;
+}
+
+a:hover {
+  color: var(--color-neutral-900);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-neutral-900);
+  outline-offset: 2px;
+}
+
+/* Buttons */
+button {
+  font-family: inherit;
+  transition: all 200ms ease-out;
+  border: none;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-neutral-900);
+  outline-offset: 2px;
+}
+
+/* Form elements */
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: 16px;
+  border: 1px solid var(--color-neutral-200);
+  padding: 8px 12px;
+  transition: all 200ms ease-out;
+}
+
 input:focus,
 textarea:focus,
 select:focus {
-  @apply outline-none ring-2 ring-indigo-500 ring-offset-2;
+  outline: none;
+  border-color: var(--color-neutral-900);
+  box-shadow: 0 0 0 1px var(--color-neutral-900);
 }
 
-/* Scrollbar styling */
+/* Scrollbar styling - clean and minimal */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-gray-100;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-indigo-500 rounded-full hover:bg-indigo-600;
+  background: var(--color-neutral-200);
+  border-radius: 4px;
 }
 
-/* Links */
-a {
-  @apply transition-colors;
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neutral-400);
 }
 
-/* Buttons */
-button {
-  @apply transition-all;
+/* Selection */
+::selection {
+  background: var(--color-neutral-900);
+  color: white;
 }
 
 /* Images */
 img {
-  @apply max-w-full h-auto;
+  max-width: 100%;
+  height: auto;
 }
 
 /* Container */
 .container {
-  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
-/* Responsive text sizes */
-h1 {
-  @apply text-4xl sm:text-5xl lg:text-6xl font-bold;
+/* Loading and transition utilities */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-h2 {
-  @apply text-3xl sm:text-4xl font-bold;
+@keyframes slideInFromTop {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
-h3 {
-  @apply text-2xl sm:text-3xl font-bold;
+.animate-fade-in {
+  animation: fadeIn 300ms ease-out;
 }
 
-p {
-  @apply leading-relaxed;
+.animate-slide-in-top {
+  animation: slideInFromTop 300ms ease-out;
+}
+
+/* Hover states */
+.hover-bg-neutral-50:hover {
+  background-color: var(--color-neutral-50);
+}
+
+.hover-text-neutral-900:hover {
+  color: var(--color-neutral-900);
+}
+
+/* Border utilities */
+.border-neutral-200 {
+  border-color: var(--color-neutral-200);
+}
+
+.border-neutral-900 {
+  border-color: var(--color-neutral-900);
+}
+
+/* Remove all gradient defaults - resets */
+.no-gradient {
+  background-image: none;
+  background: none;
+}
+
+/* Responsive text size adjustments */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 24px;
+  }
+  
+  h2 {
+    font-size: 20px;
+  }
+  
+  h3 {
+    font-size: 18px;
+  }
 }
 

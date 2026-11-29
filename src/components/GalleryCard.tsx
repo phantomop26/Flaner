@@ -16,6 +16,7 @@ interface GalleryCardProps {
   featured?: boolean;
   established?: number;
   focus?: string;
+  website?: string;
 }
 
 export default function GalleryCard({
@@ -28,9 +29,9 @@ export default function GalleryCard({
   tags = [],
   rating = 4.8,
   reviews = 24,
-  featured = false,
   established,
   focus,
+  website,
 }: GalleryCardProps) {
   const [isSaved, setIsSaved] = useState(false);
 
@@ -38,104 +39,96 @@ export default function GalleryCard({
 
   return (
     <Link href={`/gallery/${id}`}>
-      <article
-        className="group h-full cursor-pointer border-b border-gray-200/50 pb-8 hover:pb-12 transition-all duration-300"
-      >
-        {/* Header with save button */}
-        <div className="flex items-start justify-between mb-4">
-          <div className="flex-1">
-            <h3 className="text-lg font-medium text-gray-900 group-hover:text-gray-600 transition-colors">
-              {name}
-            </h3>
-            <div className="flex items-center gap-3 mt-2 text-sm text-gray-600">
-              <span>{displayLocation}</span>
-              {established && <span className="text-gray-400">•</span>}
-              {established && <span>Est. {established}</span>}
-            </div>
-          </div>
+      <article className="group border-b border-neutral-200 py-6 hover:bg-neutral-50 px-4 -mx-4 transition-colors duration-200">
+        
+        {/* Header: Title + Save + Rating */}
+        <div className="flex items-baseline justify-between gap-4 mb-3">
+          <h3 className="text-20 font-medium text-neutral-900 flex-shrink-0">
+            {name}
+          </h3>
           
-          <button
-            onClick={(e) => {
-              e.preventDefault();
-              setIsSaved(!isSaved);
-            }}
-            className="ml-4 p-2 text-gray-400 hover:text-gray-900 transition-colors"
-            aria-label={isSaved ? 'Remove from saves' : 'Save gallery'}
-          >
-            <svg
-              className={`w-5 h-5 transition-all ${isSaved ? 'fill-gray-900' : ''}`}
-              fill={isSaved ? 'currentColor' : 'none'}
-              stroke="currentColor"
-              strokeWidth="1.5"
-              viewBox="0 0 24 24"
+          <div className="flex items-center gap-3 flex-shrink-0">
+            {/* Rating stars - simple, no color */}
+            <div className="flex items-center gap-1 text-14 text-neutral-600">
+              <span className="text-neutral-900 font-medium">{rating}</span>
+              <span className="text-neutral-400">•</span>
+              <span className="text-neutral-400">{reviews} reviews</span>
+            </div>
+            
+            {/* Save button */}
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                setIsSaved(!isSaved);
+              }}
+              className="p-1 text-neutral-400 hover:text-neutral-900 transition-colors"
+              aria-label="Save gallery"
             >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M17.593 2.332a2.96 2.96 0 1 1 4.182 4.182L7.57 20.584M3 13.585V7a4 4 0 0 1 4-4h9.172a4 4 0 0 1 4 4v9.172" />
-            </svg>
-          </button>
+              <svg
+                className={`w-5 h-5 ${isSaved ? 'fill-neutral-900' : ''}`}
+                fill={isSaved ? 'currentColor' : 'none'}
+                stroke="currentColor"
+                strokeWidth="1.5"
+                viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M17.593 2.332a2.96 2.96 0 1 1 4.182 4.182L7.57 20.584M3 13.585V7a4 4 0 0 1 4-4h9.172a4 4 0 0 1 4 4v9.172" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {/* Metadata row */}
+        <div className="text-14 text-neutral-400 mb-3 flex gap-2">
+          <span>{displayLocation}</span>
+          {established && (
+            <>
+              <span>•</span>
+              <span>Est. {established}</span>
+            </>
+          )}
         </div>
 
         {/* Description */}
-        <p className="text-sm text-gray-600 leading-relaxed mb-4 group-hover:text-gray-700 transition-colors">
+        <p className="text-16 text-neutral-600 mb-3 leading-relaxed max-w-prose">
           {description}
         </p>
 
-        {/* Focus area */}
+        {/* Focus area if available */}
         {focus && (
-          <p className="text-xs text-gray-500 mb-4 italic">
+          <p className="text-14 text-neutral-400 mb-3 italic">
             {focus}
           </p>
         )}
 
         {/* Address */}
         {address && (
-          <p className="text-xs text-gray-500 mb-4 font-mono">
+          <p className="text-14 text-neutral-400 mb-3 font-mono">
             {address}
           </p>
         )}
 
-        {/* Rating and Reviews */}
-        <div className="flex items-center gap-4 mb-4">
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-0.5">
-              {[...Array(5)].map((_, i) => (
-                <svg
-                  key={i}
-                  className={`w-3.5 h-3.5 ${i < Math.floor(rating) ? 'fill-gray-900' : 'fill-gray-200'}`}
-                  viewBox="0 0 20 20"
-                >
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                </svg>
-              ))}
-            </div>
-            <span className="text-xs text-gray-600 font-medium">
-              {rating}
-            </span>
-          </div>
-          <span className="text-xs text-gray-500">
-            {reviews} reviews
-          </span>
-        </div>
-
         {/* Tags */}
         {tags.length > 0 && (
-          <div className="flex gap-2 flex-wrap mb-4">
-            {tags.slice(0, 3).map((tag, i) => (
+          <div className="flex gap-2 flex-wrap mb-3">
+            {tags.slice(0, 4).map((tag) => (
               <span
-                key={i}
-                className="inline-block px-2 py-1 text-xs text-gray-700 border border-gray-300 rounded hover:border-gray-900 transition-colors"
+                key={tag}
+                className="text-14 text-neutral-600 border border-neutral-200 px-3 py-1"
               >
                 {tag}
               </span>
             ))}
+            {tags.length > 4 && (
+              <span className="text-14 text-neutral-400">
+                +{tags.length - 4} more
+              </span>
+            )}
           </div>
         )}
 
         {/* CTA - visible on hover */}
-        <div className="flex items-center gap-2 text-sm font-medium text-gray-900 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          Explore
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-          </svg>
+        <div className="text-14 font-medium text-neutral-900 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+          Explore →
         </div>
       </article>
     </Link>

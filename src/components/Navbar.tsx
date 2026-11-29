@@ -1,23 +1,22 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState, Suspense } from 'react';
+import { usePathname } from 'next/navigation';
 
-export default function Navbar() {
+function NavbarContent() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const router = useRouter();
+  const pathname = usePathname();
+
+  const isActive = (href: string) => pathname === href;
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav className="sticky top-0 z-50 bg-white border-b border-neutral-200">
+      <div className="max-w-7xl mx-auto px-6">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center group-hover:shadow-lg group-hover:shadow-indigo-500/30 transition-all">
-              <span className="text-white font-bold text-lg">F</span>
-            </div>
-            <span className="text-xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+            <span className="text-20 font-medium text-neutral-900">
               Flaner
             </span>
           </Link>
@@ -26,47 +25,57 @@ export default function Navbar() {
           <div className="hidden md:flex gap-8 items-center">
             <Link
               href="/galleries"
-              className="text-gray-600 hover:text-indigo-600 font-medium transition-colors"
+              className={`text-16 transition-colors ${
+                isActive('/galleries')
+                  ? 'text-neutral-900 border-b-2 border-neutral-900'
+                  : 'text-neutral-600 hover:text-neutral-900'
+              }`}
             >
               Galleries
             </Link>
             <Link
               href="/explore"
-              className="text-gray-600 hover:text-indigo-600 font-medium transition-colors"
+              className={`text-16 transition-colors ${
+                isActive('/explore')
+                  ? 'text-neutral-900 border-b-2 border-neutral-900'
+                  : 'text-neutral-600 hover:text-neutral-900'
+              }`}
             >
               Explore
             </Link>
             <Link
               href="/map"
-              className="text-gray-600 hover:text-indigo-600 font-medium transition-colors"
+              className={`text-16 transition-colors ${
+                isActive('/map')
+                  ? 'text-neutral-900 border-b-2 border-neutral-900'
+                  : 'text-neutral-600 hover:text-neutral-900'
+              }`}
             >
               Map
             </Link>
             <Link
               href="/about"
-              className="text-gray-600 hover:text-indigo-600 font-medium transition-colors"
+              className={`text-16 transition-colors ${
+                isActive('/about')
+                  ? 'text-neutral-900 border-b-2 border-neutral-900'
+                  : 'text-neutral-600 hover:text-neutral-900'
+              }`}
             >
               About
-            </Link>
-            <Link
-              href="/contact"
-              className="text-gray-600 hover:text-indigo-600 font-medium transition-colors"
-            >
-              Contact
             </Link>
           </div>
 
           {/* Auth Buttons */}
-          <div className="hidden md:flex gap-3 items-center">
+          <div className="hidden md:flex gap-4 items-center">
             <Link
               href="/auth/login"
-              className="text-gray-600 hover:text-indigo-600 font-medium transition-colors px-4 py-2"
+              className="text-16 text-neutral-600 hover:text-neutral-900 transition-colors"
             >
               Sign In
             </Link>
             <Link
               href="/auth/signup"
-              className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-2 rounded-lg font-medium hover:shadow-lg hover:shadow-indigo-500/30 transition-all hover:scale-105"
+              className="text-16 font-medium text-white bg-neutral-900 px-6 py-2 hover:bg-neutral-800 transition-colors"
             >
               Sign Up
             </Link>
@@ -75,13 +84,14 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            className="md:hidden p-2 text-neutral-600 hover:text-neutral-900 transition-colors"
+            aria-label="Toggle menu"
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
               {isMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
               )}
             </svg>
           </button>
@@ -89,29 +99,26 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden border-t border-gray-200/50 py-4 space-y-3 animate-in fade-in slide-in-from-top-2">
-            <Link href="/galleries" className="block text-gray-600 hover:text-indigo-600 font-medium py-2">
+          <div className="md:hidden border-t border-neutral-200 py-4 space-y-3">
+            <Link href="/galleries" className="block text-16 text-neutral-600 hover:text-neutral-900 py-2 transition-colors">
               Galleries
             </Link>
-            <Link href="/explore" className="block text-gray-600 hover:text-indigo-600 font-medium py-2">
+            <Link href="/explore" className="block text-16 text-neutral-600 hover:text-neutral-900 py-2 transition-colors">
               Explore
             </Link>
-            <Link href="/map" className="block text-gray-600 hover:text-indigo-600 font-medium py-2">
+            <Link href="/map" className="block text-16 text-neutral-600 hover:text-neutral-900 py-2 transition-colors">
               Map
             </Link>
-            <Link href="/about" className="block text-gray-600 hover:text-indigo-600 font-medium py-2">
+            <Link href="/about" className="block text-16 text-neutral-600 hover:text-neutral-900 py-2 transition-colors">
               About
             </Link>
-            <Link href="/contact" className="block text-gray-600 hover:text-indigo-600 font-medium py-2">
-              Contact
-            </Link>
-            <div className="flex gap-2 pt-2 border-t border-gray-200/50">
-              <Link href="/auth/login" className="flex-1 text-center text-indigo-600 font-medium py-2">
+            <div className="flex gap-3 pt-2 border-t border-neutral-200">
+              <Link href="/auth/login" className="flex-1 text-center text-16 text-neutral-600 py-2 hover:text-neutral-900 transition-colors">
                 Sign In
               </Link>
               <Link
                 href="/auth/signup"
-                className="flex-1 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-lg font-medium py-2 text-center"
+                className="flex-1 text-center text-16 font-medium text-white bg-neutral-900 py-2 hover:bg-neutral-800 transition-colors"
               >
                 Sign Up
               </Link>
@@ -120,5 +127,13 @@ export default function Navbar() {
         )}
       </div>
     </nav>
+  );
+}
+
+export default function Navbar() {
+  return (
+    <Suspense fallback={<nav className="sticky top-0 z-50 bg-white border-b border-neutral-200 h-16" />}>
+      <NavbarContent />
+    </Suspense>
   );
 }

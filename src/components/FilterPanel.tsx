@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useCallback } from 'react';
 
 interface FilterPanelProps {
   onFilterChange?: (filters: Record<string, string[]>) => void;
@@ -22,7 +22,7 @@ export default function FilterPanel({ onFilterChange }: FilterPanelProps) {
     }));
   };
 
-  const handleFilterChange = (category: string, value: string) => {
+  const handleFilterChange = useCallback((category: string, value: string) => {
     setFilters((prev) => {
       const updated = { ...prev };
       if (!updated[category]) updated[category] = [];
@@ -36,38 +36,40 @@ export default function FilterPanel({ onFilterChange }: FilterPanelProps) {
 
       return updated;
     });
-  };
+  }, []);
 
-  React.useEffect(() => {
+  // Separate effect to handle filter changes
+  useEffect(() => {
     onFilterChange?.(filters);
-  }, [filters, onFilterChange]);
+  }, [filters]);
 
   const styles = ['Contemporary', 'Photography', 'Sculpture', 'Digital', 'Mixed Media', 'Abstract'];
   const locations = ['Manhattan', 'Brooklyn', 'Queens', 'Bronx', 'Staten Island'];
   const ratings = ['★★★★★ (5)', '★★★★ (4+)', '★★★ (3+)', '★★ (2+)'];
 
   return (
-    <div className="bg-white border border-gray-200/50 rounded-2xl sticky top-20 overflow-hidden">
+    <div className="bg-white border border-neutral-200 sticky top-20">
       <div className="p-6 space-y-6">
         {/* Header */}
         <div>
-          <h3 className="text-lg font-semibold text-gray-900">Filters</h3>
+          <h3 className="text-16 font-medium text-neutral-900">Filters</h3>
         </div>
 
         {/* Style Filter */}
-        <div className="border-t border-gray-100 pt-6">
+        <div className="border-t border-neutral-200 pt-6">
           <button
             onClick={() => handleToggle('style')}
-            className="w-full flex items-center justify-between mb-4 hover:text-indigo-600 transition-colors"
+            className="w-full flex items-center justify-between mb-4 text-neutral-900 hover:text-neutral-600 transition-colors"
           >
-            <h4 className="font-semibold text-gray-900">Art Style</h4>
+            <h4 className="font-medium text-16">Art Style</h4>
             <svg
               className={`w-5 h-5 transition-transform ${expandedSections.style ? 'rotate-180' : ''}`}
               fill="none"
               stroke="currentColor"
+              strokeWidth="1.5"
               viewBox="0 0 24 24"
             >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
             </svg>
           </button>
           {expandedSections.style && (
@@ -78,9 +80,11 @@ export default function FilterPanel({ onFilterChange }: FilterPanelProps) {
                     type="checkbox"
                     checked={filters.style?.includes(style) || false}
                     onChange={() => handleFilterChange('style', style)}
-                    className="w-4 h-4 rounded border-gray-300 text-indigo-600 cursor-pointer"
+                    className="w-4 h-4 border border-neutral-200 cursor-pointer accent-neutral-900"
                   />
-                  <span className="text-gray-700 group-hover:text-indigo-600 transition-colors">{style}</span>
+                  <span className="text-14 text-neutral-600 group-hover:text-neutral-900 transition-colors">
+                    {style}
+                  </span>
                 </label>
               ))}
             </div>
@@ -88,19 +92,20 @@ export default function FilterPanel({ onFilterChange }: FilterPanelProps) {
         </div>
 
         {/* Location Filter */}
-        <div className="border-t border-gray-100 pt-6">
+        <div className="border-t border-neutral-200 pt-6">
           <button
             onClick={() => handleToggle('location')}
-            className="w-full flex items-center justify-between mb-4 hover:text-indigo-600 transition-colors"
+            className="w-full flex items-center justify-between mb-4 text-neutral-900 hover:text-neutral-600 transition-colors"
           >
-            <h4 className="font-semibold text-gray-900">Location</h4>
+            <h4 className="font-medium text-16">Location</h4>
             <svg
               className={`w-5 h-5 transition-transform ${expandedSections.location ? 'rotate-180' : ''}`}
               fill="none"
               stroke="currentColor"
+              strokeWidth="1.5"
               viewBox="0 0 24 24"
             >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
             </svg>
           </button>
           {expandedSections.location && (
@@ -111,9 +116,11 @@ export default function FilterPanel({ onFilterChange }: FilterPanelProps) {
                     type="checkbox"
                     checked={filters.location?.includes(location) || false}
                     onChange={() => handleFilterChange('location', location)}
-                    className="w-4 h-4 rounded border-gray-300 text-indigo-600 cursor-pointer"
+                    className="w-4 h-4 border border-neutral-200 cursor-pointer accent-neutral-900"
                   />
-                  <span className="text-gray-700 group-hover:text-indigo-600 transition-colors">{location}</span>
+                  <span className="text-14 text-neutral-600 group-hover:text-neutral-900 transition-colors">
+                    {location}
+                  </span>
                 </label>
               ))}
             </div>
@@ -121,19 +128,20 @@ export default function FilterPanel({ onFilterChange }: FilterPanelProps) {
         </div>
 
         {/* Rating Filter */}
-        <div className="border-t border-gray-100 pt-6">
+        <div className="border-t border-neutral-200 pt-6">
           <button
             onClick={() => handleToggle('rating')}
-            className="w-full flex items-center justify-between mb-4 hover:text-indigo-600 transition-colors"
+            className="w-full flex items-center justify-between mb-4 text-neutral-900 hover:text-neutral-600 transition-colors"
           >
-            <h4 className="font-semibold text-gray-900">Rating</h4>
+            <h4 className="font-medium text-16">Rating</h4>
             <svg
               className={`w-5 h-5 transition-transform ${expandedSections.rating ? 'rotate-180' : ''}`}
               fill="none"
               stroke="currentColor"
+              strokeWidth="1.5"
               viewBox="0 0 24 24"
             >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
             </svg>
           </button>
           {expandedSections.rating && (
@@ -144,9 +152,11 @@ export default function FilterPanel({ onFilterChange }: FilterPanelProps) {
                     type="checkbox"
                     checked={filters.rating?.includes(rating) || false}
                     onChange={() => handleFilterChange('rating', rating)}
-                    className="w-4 h-4 rounded border-gray-300 text-indigo-600 cursor-pointer"
+                    className="w-4 h-4 border border-neutral-200 cursor-pointer accent-neutral-900"
                   />
-                  <span className="text-gray-700 group-hover:text-indigo-600 transition-colors">{rating}</span>
+                  <span className="text-14 text-neutral-600 group-hover:text-neutral-900 transition-colors">
+                    {rating}
+                  </span>
                 </label>
               ))}
             </div>
@@ -159,7 +169,7 @@ export default function FilterPanel({ onFilterChange }: FilterPanelProps) {
             onClick={() => {
               setFilters({});
             }}
-            className="w-full px-4 py-2 border border-gray-200 hover:border-indigo-200 rounded-lg text-gray-700 hover:text-indigo-600 font-medium transition-all"
+            className="w-full px-4 py-2 border border-neutral-200 hover:border-neutral-900 text-14 text-neutral-600 hover:text-neutral-900 font-medium transition-all"
           >
             Clear Filters
           </button>

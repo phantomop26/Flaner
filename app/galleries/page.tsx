@@ -41,16 +41,15 @@ export default function GalleriesPage() {
       <Navbar />
 
       <main className="bg-white min-h-screen">
-        {/* Page Header - Minimal, Clean */}
-        <section className="border-b border-gray-200/50 py-16 px-4 sm:px-6 lg:px-8">
+        {/* Page Header */}
+        <section className="border-b border-neutral-200 py-16 px-6">
           <div className="max-w-7xl mx-auto space-y-8">
             <div className="space-y-3">
-              <div className="text-sm font-medium text-gray-500 tracking-wide uppercase">Discover</div>
-              <h1 className="text-5xl sm:text-6xl font-light text-gray-900 tracking-tight">
-                NYC Galleries
+              <h1 className="text-32 font-medium text-neutral-900">
+                Galleries
               </h1>
-              <p className="text-lg text-gray-600 font-light max-w-2xl">
-                Explore {galleries.length} contemporary and established galleries across New York City
+              <p className="text-16 text-neutral-600">
+                Explore {galleries.length} contemporary and established galleries across New York City.
               </p>
             </div>
 
@@ -63,7 +62,7 @@ export default function GalleriesPage() {
 
         {/* Main Content */}
         <section className="py-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto px-6">
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
               {/* Sidebar Filters */}
               <div className="lg:col-span-1">
@@ -73,8 +72,8 @@ export default function GalleriesPage() {
               {/* Gallery Grid */}
               <div className="lg:col-span-3">
                 <div className="mb-6">
-                  <p className="text-sm text-gray-600">
-                    Showing {filteredGalleries.length} of {galleries.length} galleries
+                  <p className="text-14 text-neutral-400">
+                    {filteredGalleries.length} of {galleries.length} galleries
                   </p>
                 </div>
                 <GalleryGrid galleries={filteredGalleries} />
