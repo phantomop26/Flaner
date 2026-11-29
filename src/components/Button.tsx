@@ -17,13 +17,13 @@ export default function Button({
   children,
   ...props
 }: ButtonProps) {
-  const baseClasses = 'font-semibold transition-all rounded-lg inline-flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed';
+  const baseClasses = 'font-semibold transition-all inline-flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed';
 
   const variantClasses = {
-    primary: 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:shadow-lg hover:shadow-indigo-500/30 hover:scale-105',
-    secondary: 'bg-indigo-100 text-indigo-700 hover:bg-indigo-200',
-    outline: 'border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-50',
-    ghost: 'text-indigo-600 hover:bg-indigo-50',
+    primary: 'bg-neutral-900 text-white hover:bg-neutral-800 transition-colors',
+    secondary: 'bg-neutral-100 text-neutral-900 hover:bg-neutral-200',
+    outline: 'border-2 border-neutral-900 text-neutral-900 hover:bg-neutral-50',
+    ghost: 'text-neutral-900 hover:bg-neutral-100',
   };
 
   const sizeClasses = {

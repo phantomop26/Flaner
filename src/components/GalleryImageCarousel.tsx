@@ -6,32 +6,32 @@ const galleryImages = [
   {
     id: 1,
     name: 'Gagosian Gallery',
-    color: 'bg-gradient-to-br from-slate-800 to-slate-900',
+    color: 'bg-neutral-100',
   },
   {
     id: 2,
     name: 'Hauser & Wirth',
-    color: 'bg-gradient-to-br from-amber-50 to-orange-100',
+    color: 'bg-neutral-50',
   },
   {
     id: 3,
     name: 'Pace Gallery',
-    color: 'bg-gradient-to-br from-blue-50 to-blue-100',
+    color: 'bg-neutral-100',
   },
   {
     id: 4,
     name: 'David Castillo',
-    color: 'bg-gradient-to-br from-purple-50 to-pink-100',
+    color: 'bg-neutral-50',
   },
   {
     id: 5,
     name: 'Lehmann Maupin',
-    color: 'bg-gradient-to-br from-emerald-50 to-teal-100',
+    color: 'bg-neutral-100',
   },
   {
     id: 6,
     name: 'Sperone Westwater',
-    color: 'bg-gradient-to-br from-rose-50 to-red-100',
+    color: 'bg-neutral-50',
   },
 ];
 
@@ -54,7 +54,7 @@ export default function GalleryImageCarousel() {
   };
 
   return (
-    <div className="bg-white pt-12 px-6 pb-0">
+    <div className="bg-white px-6 pb-0">
       <div className="max-w-7xl mx-auto">
         {/* Image Carousel Container */}
         <div className="relative group">

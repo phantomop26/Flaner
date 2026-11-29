@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 export default function Hero() {
   return (
-    <section className="bg-white py-24 px-6 border-b border-neutral-200">
+    <section className="bg-white py-24 px-6">
       <div className="max-w-7xl mx-auto space-y-12">
         
         {/* Main headline - typography focused */}
@@ -14,6 +14,9 @@ export default function Hero() {
           </h1>
           <p className="text-16 text-neutral-600 leading-relaxed">
             Explore galleries, discover emerging artists, and unlock investment opportunities in one centralized platform built for art lovers and collectors.
+          </p>
+          <p className="text-14 text-neutral-500 leading-relaxed">
+            Browse 40+ premier galleries across Manhattan, Chelsea, Brooklyn and beyond. Get personalized recommendations based on your interests, track art market trends, and connect with the vibrant NYC art community—all in one place.
           </p>
         </div>
 

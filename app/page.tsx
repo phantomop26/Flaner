@@ -1,8 +1,8 @@
 'use client';
 
 import Navbar from '@/components/Navbar';
-import Hero from '@/components/Hero';
 import GalleryImageCarousel from '@/components/GalleryImageCarousel';
+import Hero from '@/components/Hero';
 import FeatureCarousel from '@/components/FeatureCarousel';
 import FeaturedGalleries from '@/components/FeaturedGalleries';
 import HowItWorks from '@/components/HowItWorks';
@@ -16,11 +16,11 @@ export default function Home() {
     <>
       <Navbar />
       
-      {/* Hero Section */}
-      <Hero />
-
-      {/* Gallery Image Carousel */}
+      {/* Gallery Image Carousel - ON TOP */}
       <GalleryImageCarousel />
+
+      {/* Hero Section - BELOW CAROUSEL */}
+      <Hero />
 
       {/* Features Carousel Section */}
       <FeatureCarousel />
