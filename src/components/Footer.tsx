@@ -7,7 +7,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div className="space-y-4">
-            <img src="/logo.svg" alt="Flâner" className="h-10 w-auto" />
+            <div className="h-8 w-32 flex items-center">
+              <img src="/logo.svg" alt="Flâner" className="h-full w-full object-contain" />
+            </div>
             <p className="text-14 text-neutral-600">
               Discover and explore NYC's vibrant art scene.
             </p>
