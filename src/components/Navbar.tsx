@@ -16,9 +16,7 @@ function NavbarContent() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <span className="text-20 font-medium text-neutral-900">
-              Flaner
-            </span>
+            <img src="/logo.svg" alt="Flâner" className="h-8 w-auto" />
           </Link>
 
           {/* Desktop Navigation */}
