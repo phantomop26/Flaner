@@ -21,15 +21,21 @@ export async function GET(request: NextRequest) {
     results = [...results, ...webScrapedGalleries];
   }
 
-  // Add OSM galleries (async - try to fetch, fallback to cache)
+  // Add OSM galleries (with timeout - return quickly if OSM API is slow)
   if ((source === 'all' || source === 'osm') && includeOSM) {
     try {
-      const osmGalleries = await fetchGalleriesFromOSM();
+      // Use Promise.race to timeout OSM fetch after 5 seconds
+      const osmPromise = fetchGalleriesFromOSM();
+      const timeoutPromise = new Promise<never>((_, reject) => 
+        setTimeout(() => reject(new Error('OSM fetch timeout')), 5000)
+      );
+      
+      const osmGalleries = await Promise.race([osmPromise, timeoutPromise]);
       if (osmGalleries.length > 0) {
         results = [...results, ...osmGalleries];
       }
     } catch (error) {
-      console.error('OSM fetch failed, trying cache:', error);
+      console.error('OSM fetch failed or timed out, using cache:', error);
       const cachedOSM = getCachedOSMGalleries();
       if (cachedOSM.length > 0) {
         results = [...results, ...cachedOSM];
